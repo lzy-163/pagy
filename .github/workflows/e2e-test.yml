@@ -64,6 +64,8 @@ jobs:
           key: ${{ runner.os }}-cypress-cache-${{ hashFiles('bun.lockb') }}
       - name: Cypress [${{ matrix.app }}] Test
         uses: cypress-io/github-action@v6
+        env:
+          BUNDLE_FROZEN: 'false'
         with:
           working-directory: e2e
           install: false
